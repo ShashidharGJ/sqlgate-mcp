@@ -1,0 +1,27 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Local databases and logs (examples/make_demo_db.py writes demo.db)
+*.db
+*.db-journal
+*.duckdb
+*.duckdb.wal
+*.sqlite
+*.sqlite3
+*.jsonl
+*.log
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/

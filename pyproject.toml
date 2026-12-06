@@ -1,0 +1,76 @@
+[project]
+name = "sqlgate-mcp"
+version = "0.1.0"
+description = "MCP server that gives Claude, Cursor or any MCP client read-only SQL access to your database, with sqlgate guardrails."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Shashidhar G J" }]
+keywords = ["mcp", "model-context-protocol", "sql", "llm", "text-to-sql", "guardrails", "claude", "sqlalchemy", "read-only"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Database",
+    "Topic :: Security",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "sqlgate>=0.1.0",
+    "mcp>=2.3,<3",
+    "sqlalchemy>=2.0",
+    "sqlglot>=25.0",
+    "pydantic>=2.7",
+]
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.1"]
+mysql = ["pymysql>=1.1"]
+duckdb = ["duckdb>=1.1", "duckdb-engine>=0.13"]
+
+[project.urls]
+Homepage = "https://github.com/ShashidharGJ/sqlgate-mcp"
+Issues = "https://github.com/ShashidharGJ/sqlgate-mcp/issues"
+Changelog = "https://github.com/ShashidharGJ/sqlgate-mcp/blob/main/CHANGELOG.md"
+"Guard library" = "https://github.com/ShashidharGJ/sqlgate"
+
+[project.scripts]
+sqlgate-mcp = "sqlgate_mcp.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.2",
+    "ruff>=0.5",
+    "duckdb>=1.1",
+    "duckdb-engine>=0.13",
+    "psycopg[binary]>=3.1",
+]
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sqlgate_mcp"]
+
+# sqlgate is not on PyPI yet: use the sibling checkout for local development.
+# CI clones https://github.com/ShashidharGJ/sqlgate to ../sqlgate so this path resolves there too.
+[tool.uv.sources]
+sqlgate = { path = "../sqlgate", editable = true }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["postgres: needs a live Postgres (set SQLGATE_MCP_TEST_POSTGRES_URL)"]
+
+[tool.ruff]
+line-length = 115
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "B905"]

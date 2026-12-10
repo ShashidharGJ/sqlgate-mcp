@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "shop": {
+      "command": "uvx",
+      "args": [
+        "--with", "git+https://github.com/ShashidharGJ/sqlgate",
+        "--from", "git+https://github.com/ShashidharGJ/sqlgate-mcp",
+        "sqlgate-mcp",
+        "--allow", "customers,products,orders,order_items",
+        "--audit-log", "/absolute/path/to/sqlgate-audit.jsonl"
+      ],
+      "env": {
+        "SQLGATE_MCP_URL": "sqlite:////absolute/path/to/demo.db"
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+name: ci
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      # sqlgate is not on PyPI yet and pyproject.toml points at ../sqlgate. Cloning it to that path
+      # makes CI resolve exactly like local development. Drop this step once [tool.uv.sources]
+      # points at the sqlgate git repo or sqlgate is on PyPI.
+      - name: Check out sqlgate next to this repo
+        run: git clone --depth 1 https://github.com/ShashidharGJ/sqlgate.git ../sqlgate
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv sync
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest -q
+      - name: Demo database and stdio smoke test
+        run: |
+          uv run python examples/make_demo_db.py demo.db
+          uv run python examples/smoke_test.py demo.db
+      - run: uv build
+
+  postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      SQLGATE_MCP_TEST_POSTGRES_URL: postgresql+psycopg://postgres:postgres@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out sqlgate next to this repo
+        run: git clone --depth 1 https://github.com/ShashidharGJ/sqlgate.git ../sqlgate
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync
+      - run: uv run pytest -q -m postgres

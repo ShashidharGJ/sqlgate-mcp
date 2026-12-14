@@ -8,10 +8,9 @@ Thanks for helping. The most useful contributions are:
 
 ## Setup
 
-sqlgate is not on PyPI yet, so clone it next to this repository; `pyproject.toml` points at `../sqlgate`:
+sqlgate is not on PyPI yet, so `pyproject.toml` installs it from its GitHub repository (`[tool.uv.sources]`). A plain clone is enough:
 
 ```bash
-git clone https://github.com/ShashidharGJ/sqlgate
 git clone https://github.com/ShashidharGJ/sqlgate-mcp
 cd sqlgate-mcp
 uv sync

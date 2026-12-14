@@ -15,8 +15,6 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
-      - name: Check out sqlgate next to this repo (only needed while [tool.uv.sources] uses a path)
-        run: git clone --depth 1 https://github.com/ShashidharGJ/sqlgate.git ../sqlgate
       - uses: astral-sh/setup-uv@v6
       - run: uv sync && uv run pytest -q
       # --no-sources: build exactly what PyPI users get, without uv-only source overrides.

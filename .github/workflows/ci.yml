@@ -13,11 +13,6 @@ jobs:
         python: ["3.10", "3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
-      # sqlgate is not on PyPI yet and pyproject.toml points at ../sqlgate. Cloning it to that path
-      # makes CI resolve exactly like local development. Drop this step once [tool.uv.sources]
-      # points at the sqlgate git repo or sqlgate is on PyPI.
-      - name: Check out sqlgate next to this repo
-        run: git clone --depth 1 https://github.com/ShashidharGJ/sqlgate.git ../sqlgate
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: ${{ matrix.python }}
@@ -45,8 +40,6 @@ jobs:
       SQLGATE_MCP_TEST_POSTGRES_URL: postgresql+psycopg://postgres:postgres@localhost:5432/postgres
     steps:
       - uses: actions/checkout@v4
-      - name: Check out sqlgate next to this repo
-        run: git clone --depth 1 https://github.com/ShashidharGJ/sqlgate.git ../sqlgate
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: "3.12"

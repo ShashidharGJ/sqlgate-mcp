@@ -58,10 +58,9 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["src/sqlgate_mcp"]
 
-# sqlgate is not on PyPI yet: use the sibling checkout for local development.
-# CI clones https://github.com/ShashidharGJ/sqlgate to ../sqlgate so this path resolves there too.
+# sqlgate is not on PyPI yet, so uv installs it from GitHub. PyPI metadata keeps the plain sqlgate>=0.1.0 requirement.
 [tool.uv.sources]
-sqlgate = { path = "../sqlgate", editable = true }
+sqlgate = { git = "https://github.com/ShashidharGJ/sqlgate", branch = "main" }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
